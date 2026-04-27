@@ -1,6 +1,6 @@
 import React from "react";
 import Logo from "@/components/brand/Logo";
-import { Mail, MessageCircle, Linkedin, Instagram } from "lucide-react";
+import { MessageCircle, Linkedin, Globe } from "lucide-react";
 
 export default function Footer() {
     return (
@@ -21,10 +21,9 @@ export default function Footer() {
                         Connect
                     </div>
                     <ul className="space-y-3 text-sm">
-                        <FooterLink icon={Mail} href="mailto:hello@nachtech.in" label="hello@nachtech.in" testid="footer-email" />
-                        <FooterLink icon={MessageCircle} href="https://wa.me/910000000000" label="WhatsApp" testid="footer-whatsapp" />
-                        <FooterLink icon={Linkedin} href="https://linkedin.com/in/nagasarath" label="LinkedIn" testid="footer-linkedin" />
-                        <FooterLink icon={Instagram} href="https://instagram.com/nachtech" label="Instagram" testid="footer-instagram" />
+                        <FooterLink icon={Linkedin} href="https://www.linkedin.com/in/naga-1998c76/" label="LinkedIn" testid="footer-linkedin" />
+                        <FooterLink icon={MessageCircle} href="https://wa.me/447741439003" label="WhatsApp · +44 7741 439003" testid="footer-whatsapp" />
+                        <FooterLink icon={Globe} href="https://tech-by-nasa.github.io/portfolio/" label="Portfolio" testid="footer-portfolio" />
                     </ul>
                 </div>
 
