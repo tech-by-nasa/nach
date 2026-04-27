@@ -34,17 +34,13 @@ export default function Navbar() {
             navigate(item.route);
             return;
         }
-        // Section link: if already on home, scroll; otherwise route to home then scroll
+        // Section link: if already on home, scroll directly; otherwise navigate
+        // to /#section and let ScrollToHash handle it (polls until section mounts).
         if (location.pathname === "/") {
             const el = document.getElementById(item.id);
             if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
         } else {
             navigate(`/#${item.id}`);
-            setTimeout(() => {
-                document
-                    .getElementById(item.id)
-                    ?.scrollIntoView({ behavior: "smooth", block: "start" });
-            }, 120);
         }
     };
 
@@ -56,11 +52,6 @@ export default function Navbar() {
                 ?.scrollIntoView({ behavior: "smooth" });
         } else {
             navigate("/#contact");
-            setTimeout(() => {
-                document
-                    .getElementById("contact")
-                    ?.scrollIntoView({ behavior: "smooth" });
-            }, 120);
         }
     };
 

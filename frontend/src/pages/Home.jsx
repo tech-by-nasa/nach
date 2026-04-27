@@ -18,6 +18,7 @@ import Footer from "@/components/sections/Footer";
 import FloatingOrb from "@/components/widgets/FloatingOrb";
 import CursorTrail from "@/components/widgets/CursorTrail";
 import AtmosphericBG from "@/components/widgets/AtmosphericBG";
+import ScrollToHash from "@/components/widgets/ScrollToHash";
 
 export default function Home() {
     return (
@@ -25,6 +26,7 @@ export default function Home() {
             className="relative min-h-screen bg-[#0B0B0D] text-[#F5F7FA] overflow-x-hidden"
             data-testid="home-page"
         >
+            <ScrollToHash />
             <AtmosphericBG />
             <div className="relative z-10">
                 <CursorTrail />

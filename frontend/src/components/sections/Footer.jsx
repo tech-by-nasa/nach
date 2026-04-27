@@ -21,12 +21,8 @@ export default function Footer() {
                 .getElementById(id)
                 ?.scrollIntoView({ behavior: "smooth", block: "start" });
         } else {
-            navigate("/");
-            setTimeout(() => {
-                document
-                    .getElementById(id)
-                    ?.scrollIntoView({ behavior: "smooth", block: "start" });
-            }, 150);
+            // Navigate with hash; ScrollToHash on Home polls until the section mounts.
+            navigate(`/#${id}`);
         }
     };
 

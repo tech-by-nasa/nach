@@ -51,7 +51,14 @@ export default function LeadForm() {
             setDone(true);
             toast.success("Strategy plan request received. NACH will contact you shortly.");
         } catch (err) {
-            toast.error(err?.response?.data?.detail || "Something went wrong. Try again.");
+            const detail = err?.response?.data?.detail;
+            let msg = "Something went wrong. Try again.";
+            if (Array.isArray(detail)) {
+                msg = detail.map((d) => d?.msg || "Invalid input").join(" · ");
+            } else if (typeof detail === "string") {
+                msg = detail;
+            }
+            toast.error(msg);
         } finally {
             setLoading(false);
         }
