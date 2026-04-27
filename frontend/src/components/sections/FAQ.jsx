@@ -30,7 +30,7 @@ const FAQS = [
     },
     {
         q: "What's your pricing — really?",
-        a: "Transparent. Starter starts at ₹3K/mo. Growth is ₹9K one-time + ₹4.9K/mo. Empire is scoped to your needs. Most clients see a 3-10x return within 90 days — that's the honest benchmark.",
+        a: "Transparent. Starter is £29.99/mo. Growth is £89.99 setup + £49.99/mo. Empire is scoped to your needs. Most clients see a 3-10x return within 90 days — that's the honest benchmark.",
     },
 ];
 

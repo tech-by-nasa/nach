@@ -28,7 +28,7 @@ export default function AnnouncementBar() {
                 animation: "shine 8s linear infinite",
             }}
         >
-            <div className="max-w-7xl mx-auto px-4 md:px-10 py-2 flex items-center justify-center gap-3 text-[12px] sm:text-sm font-medium">
+            <div className="max-w-7xl mx-auto px-10 sm:px-12 md:px-14 py-2 flex items-center justify-center gap-3 text-[12px] sm:text-sm font-medium relative">
                 <Zap size={14} className="flex-shrink-0" />
                 <AnimatePresence mode="wait">
                     <motion.span
@@ -44,7 +44,7 @@ export default function AnnouncementBar() {
                 </AnimatePresence>
                 <button
                     onClick={() => setOpen(false)}
-                    className="absolute right-3 p-1 hover:bg-black/10 rounded-md"
+                    className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-black/10 rounded-md"
                     aria-label="Dismiss"
                     data-testid="announcement-close"
                 >

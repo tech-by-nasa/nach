@@ -9,7 +9,7 @@ const TIERS = [
         id: "starter",
         name: "Starter",
         tagline: "Get found. Get leads.",
-        price: "₹3K",
+        price: "£29.99",
         suffix: "/mo",
         features: [
             "Premium landing page",
@@ -24,8 +24,8 @@ const TIERS = [
         id: "growth",
         name: "Growth",
         tagline: "Look bigger. Move faster.",
-        price: "₹9K",
-        suffix: "one-time + ₹4.9K/mo",
+        price: "£89.99",
+        suffix: "setup + £49.99/mo",
         features: [
             "Full premium website",
             "AI chat agent",

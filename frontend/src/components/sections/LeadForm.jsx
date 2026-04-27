@@ -17,8 +17,8 @@ const NEEDS = [
     "Other",
 ];
 
-const REVENUE = ["< ₹1L/mo", "₹1L–5L/mo", "₹5L–25L/mo", "₹25L+/mo", "Pre-revenue"];
-const BUDGET = ["< ₹50K", "₹50K–1L", "₹1L–3L", "₹3L+", "Open / TBD"];
+const REVENUE = ["< £1K/mo", "£1K–10K/mo", "£10K–50K/mo", "£50K+/mo", "Pre-revenue"];
+const BUDGET = ["< £100", "£100–500", "£500–2K", "£2K+", "Open / TBD"];
 const TIMELINE = ["ASAP", "2–4 weeks", "1–2 months", "Just exploring"];
 
 export default function LeadForm() {

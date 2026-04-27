@@ -179,7 +179,7 @@ export const BLOG_POSTS = [
             { type: "h", text: "Should your business have one?" },
             {
                 type: "p",
-                text: "If a missed call costs you more than ₹500 in lifetime value, the math already works. Clinics, salons, property agents, coaches, agencies, restaurants — anyone whose pipeline starts with a conversation — will feel the lift inside a week.",
+                text: "If a missed call costs you more than £5 in lifetime value, the math already works. Clinics, salons, property agents, coaches, agencies, restaurants — anyone whose pipeline starts with a conversation — will feel the lift inside a week.",
             },
             {
                 type: "cta",
