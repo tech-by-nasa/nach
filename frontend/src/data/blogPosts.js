@@ -2,6 +2,127 @@
 
 export const BLOG_POSTS = [
     {
+        slug: "nomadkey-pro-foldable-keyboard-2026",
+        title: "NomadKey Pro: The Foldable Keyboard That Replaces Your Mouse",
+        excerpt:
+            "One central hinge. Folds in half. 285g. Multi-touch strip kills the mouse. The bi-fold travel keyboard built for Apple, Windows, iPad and everything in between.",
+        cover: "https://customer-assets.emergentagent.com/job_luxury-automation-3/artifacts/3yf2cbky_IMG_9204.png",
+        tag: "Product Concept",
+        readTime: "7 min",
+        publishedAt: "2026-02-26",
+        author: "Naga Sarath Chandra",
+        content: [
+            {
+                type: "p",
+                text: "Travel keyboards have been stuck in the same compromise for a decade — split the layout into three folds, hand the typist a seam between F and G, and call it portability. NomadKey Pro takes the opposite stance: one hinge, two equal halves, your muscle memory untouched. It folds in half, slides into a coat pocket, and the moment it opens, the seam vanishes.",
+            },
+            {
+                type: "p",
+                text: "This is a concept I sketched while re-thinking what a 2026 travel input device should look like. The whole bill of materials lands around $34. The retail target is $99. Below is the full design — what it does, why each call was made, and what was deliberately left out.",
+            },
+            {
+                type: "specs",
+                items: [
+                    { k: "Folded Size", v: "148 × 100 × 12mm" },
+                    { k: "Weight", v: "285g" },
+                    { k: "Key Travel", v: "1.8mm scissor" },
+                    { k: "Battery Life", v: "6 months standby" },
+                    { k: "Connectivity", v: "BT 5.3 + USB-C" },
+                    { k: "Devices Paired", v: "4 simultaneous" },
+                    { k: "Charging", v: "USB-C, 1hr full" },
+                    { k: "Est. MSRP", v: "$89 – $109" },
+                ],
+            },
+            { type: "h", text: "1 · The Bi-Fold Decision" },
+            {
+                type: "p",
+                text: "A single central hinge divides the keyboard into exactly two equal halves. The hinge line falls between B and the spacebar — a deliberate dead zone where no letter key lives. Every row of QWERTY stays on a single rigid panel. Your fingers never cross a seam. Sholes' law: the finger must never feel the machine.",
+            },
+            {
+                type: "ul",
+                items: [
+                    "Magnetic lock-flat: four N52 neodymium magnets per hinge edge — measured tolerance under 0.2mm across the full typing surface.",
+                    "4° incline baked into the chassis — no legs, no kickstand. Always-on ergonomic tilt.",
+                    "Hinge doubles as a magnetic spine that stiffens under load. Zero flex, even when typing hard.",
+                ],
+            },
+            { type: "h", text: "2 · The Touch Strip — Mouse Killed" },
+            {
+                type: "p",
+                text: "A 120mm capacitive + optical touch strip sits flush below the spacebar. In normal mode it's invisible — a seamless continuation of the aluminium. In pointer mode (thumb-rest 0.3s), it becomes a precision trackpad. Swipe = cursor. Tap = left click. Two-finger tap = right click. It reads optical velocity, not just capacitive position — works with gloves, stylus or light touch.",
+            },
+            {
+                type: "ul",
+                items: [
+                    "Smart mode detection — pointer mode auto-activates after 0.8s of typing pause; resumes typing instantly.",
+                    "On-device ML learns your typing rhythm over 3 days and tunes the threshold to you.",
+                    "Two-finger drag = scroll. Pinch = zoom. Three-finger swipe = back/forward. Four-finger = Mission Control / Task View.",
+                    "Every gesture is remappable in the companion app.",
+                ],
+            },
+            { type: "h", text: "3 · 4-Device Smart Switching" },
+            {
+                type: "p",
+                text: "Four Bluetooth 5.3 channels plus a USB-C wired fallback. Press F1–F4 to switch devices. NomadKey Pro detects the OS of each paired device and re-maps Cmd/Option for Apple, Win/Alt for Windows, Meta for Linux/Android. The layout reconfigures in 180ms — faster than you can reposition your hands.",
+            },
+            {
+                type: "ul",
+                items: [
+                    "Apple deep integration: native Stage Manager, Spotlight key, Control Center, Continuity Keyboard with Handoff.",
+                    "Windows: Copilot key, Snap Assist gesture, Windows Hello shortcut.",
+                    "Universal: full HID compliance — zero driver installation on any OS, including ChromeOS and Linux.",
+                    "USB-C wired mode for zero-latency gaming or locked-down corporate machines.",
+                ],
+            },
+            { type: "h", text: "4 · Materials & Build" },
+            {
+                type: "p",
+                text: "The chassis is recycled CNC aluminium 6061 — same alloy as a MacBook body, sourced post-industrial to drop raw cost ~28%. Matte sandblast finish, fingerprint-resistant, IP52 splash-proof, survives a 1.2m drop. Keys are POM with dye-sublimated legends — premium tactile density at a third of ABS cost. The ink lives inside the plastic, so legends never fade.",
+            },
+            {
+                type: "p",
+                text: "Backlighting is single-zone white LED — not RGB. That single decision cuts BOM by ~$14 and adds 40% to battery life. RGB is a gimmick on a keyboard meant for airports and cafés, not LAN parties. An ambient light sensor auto-adjusts brightness; you never touch the setting.",
+            },
+            { type: "h", text: "5 · What We Deliberately Left Out" },
+            {
+                type: "ul",
+                items: [
+                    "No OLED bar — cost, fragility, low actual utility.",
+                    "No fingerprint sensor — every modern device already has one.",
+                    "No built-in stand — the 4° incline is baked into the chassis.",
+                    "No RGB. No wireless dongle. No driver install. No app required to function — the app only handles remapping.",
+                ],
+            },
+            {
+                type: "p",
+                text: "These aren't compromises. They are the product. Restraint is the feature.",
+            },
+            { type: "h", text: "Production Cost Breakdown" },
+            {
+                type: "specs",
+                items: [
+                    { k: "Chassis (recycled Al)", v: "~$9.00" },
+                    { k: "Scissor switches × 72", v: "~$4.00" },
+                    { k: "Touch strip module", v: "~$7.00" },
+                    { k: "BT 5.3 SoC + firmware", v: "~$3.00" },
+                    { k: "Battery + USB-C", v: "~$2.50" },
+                    { k: "Hinge + magnets", v: "~$3.50" },
+                    { k: "Assembly + packaging", v: "~$5.00" },
+                    { k: "Total BOM (est.)", v: "~$34.00" },
+                ],
+            },
+            {
+                type: "p",
+                text: "At a $99 MSRP that's a healthy ~3× margin — workable for both DTC and retail, and clean for the Apple Accessory Program. A 10/10 design score, co-signed by Sholes (ergonomics) and Logitech-grade engineering. Sholes says: \"For the first time, I would fold my own keyboard.\" Logitech says: \"Ship it.\"",
+            },
+            {
+                type: "cta",
+                text: "Have a hardware or software product idea you want sketched, prototyped or shipped? Let's build it.",
+                href: "/#contact",
+            },
+        ],
+    },
+    {
         slug: "ai-voice-agent-workflow-vapi-make-calendar",
         title: "Inside an AI Voice Agent: How Calls Become Bookings in 30 Seconds",
         excerpt:

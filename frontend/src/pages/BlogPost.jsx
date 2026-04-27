@@ -167,6 +167,36 @@ export default function BlogPost() {
                                         ))}
                                     </ul>
                                 );
+                            if (b.type === "specs")
+                                return (
+                                    <div
+                                        key={i}
+                                        className="my-10 glass rounded-2xl border border-white/8 overflow-hidden"
+                                    >
+                                        <div className="grid sm:grid-cols-2 divide-y divide-white/5 sm:divide-y-0">
+                                            {b.items.map((row, k) => {
+                                                const isLastRow =
+                                                    k >= b.items.length - 2 - (b.items.length % 2);
+                                                const isEvenCol = k % 2 === 1;
+                                                return (
+                                                    <div
+                                                        key={k}
+                                                        className={`flex items-baseline justify-between gap-4 px-5 py-4 ${
+                                                            !isLastRow ? "sm:border-b sm:border-white/5" : ""
+                                                        } ${isEvenCol ? "sm:border-l sm:border-white/5" : ""}`}
+                                                    >
+                                                        <span className="text-[12px] uppercase tracking-[0.18em] text-white/50">
+                                                            {row.k}
+                                                        </span>
+                                                        <span className="font-mono text-sm text-white text-right">
+                                                            {row.v}
+                                                        </span>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+                                );
                             if (b.type === "cta")
                                 return (
                                     <div
