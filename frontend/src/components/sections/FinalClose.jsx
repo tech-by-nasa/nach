@@ -5,8 +5,7 @@ import MagneticButton from "@/components/widgets/MagneticButton";
 export default function FinalClose() {
     return (
         <section className="relative py-28 md:py-36 px-6 md:px-10 overflow-hidden" data-testid="final-close">
-            <div className="absolute inset-0 grid-bg opacity-30" />
-            <div className="absolute left-1/2 -translate-x-1/2 -top-20 w-[500px] h-[500px] rounded-full bg-[#00D18F]/15 blur-[140px]" />
+            <div className="absolute left-1/2 -translate-x-1/2 -top-20 w-[500px] h-[500px] rounded-full bg-[#00D18F]/15 blur-[140px] pointer-events-none" />
 
             <div className="relative max-w-4xl mx-auto text-center">
                 <motion.h2

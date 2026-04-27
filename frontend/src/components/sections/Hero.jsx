@@ -22,11 +22,8 @@ export default function Hero() {
             className="relative min-h-screen pt-32 pb-20 md:pt-40 overflow-hidden grain"
             data-testid="hero-section"
         >
-            {/* Background layers */}
-            <div className="absolute inset-0 grid-bg opacity-50" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(0,209,143,0.18),transparent_55%)]" />
-            <div className="absolute -bottom-40 -left-40 w-[600px] h-[600px] rounded-full bg-[#00BFFF]/10 blur-[120px]" />
-            <div className="absolute -top-20 -right-40 w-[500px] h-[500px] rounded-full bg-[#00D18F]/15 blur-[120px]" />
+            {/* Local hero glow — subtle, atmospheric BG handles the rest */}
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(0,209,143,0.12),transparent_55%)] pointer-events-none" />
 
             <div className="relative max-w-7xl mx-auto px-6 md:px-10 grid lg:grid-cols-12 gap-12 items-center">
                 {/* Left content */}

@@ -13,6 +13,7 @@ import FinalClose from "@/components/sections/FinalClose";
 import Footer from "@/components/sections/Footer";
 import FloatingOrb from "@/components/widgets/FloatingOrb";
 import CursorTrail from "@/components/widgets/CursorTrail";
+import AtmosphericBG from "@/components/widgets/AtmosphericBG";
 
 export default function Home() {
     return (
@@ -20,20 +21,23 @@ export default function Home() {
             className="relative min-h-screen bg-[#0B0B0D] text-[#F5F7FA] overflow-x-hidden"
             data-testid="home-page"
         >
-            <CursorTrail />
-            <Navbar />
-            <Hero />
-            <PainToPower />
-            <Services />
-            <AIDemo />
-            <Results />
-            <Industries />
-            <Founder />
-            <Pricing />
-            <LeadForm />
-            <FinalClose />
-            <Footer />
-            <FloatingOrb />
+            <AtmosphericBG />
+            <div className="relative z-10">
+                <CursorTrail />
+                <Navbar />
+                <Hero />
+                <PainToPower />
+                <Services />
+                <AIDemo />
+                <Results />
+                <Industries />
+                <Founder />
+                <Pricing />
+                <LeadForm />
+                <FinalClose />
+                <Footer />
+                <FloatingOrb />
+            </div>
         </main>
     );
 }
