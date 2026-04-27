@@ -1,21 +1,25 @@
 import React, { useEffect, useState } from "react";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import Logo from "@/components/brand/Logo";
 import MagneticButton from "@/components/widgets/MagneticButton";
 import { Menu, X } from "lucide-react";
 
 const NAV = [
-    { label: "Home", id: "home" },
-    { label: "Services", id: "services" },
-    { label: "Results", id: "results" },
-    { label: "AI Demo", id: "ai-demo" },
-    { label: "Pricing", id: "pricing" },
-    { label: "Contact", id: "contact" },
+    { label: "Home", id: "home", route: "/" },
+    { label: "Services", id: "services", route: "/" },
+    { label: "Results", id: "results", route: "/" },
+    { label: "AI Demo", id: "ai-demo", route: "/" },
+    { label: "Pricing", id: "pricing", route: "/" },
+    { label: "Blog", id: null, route: "/blog" },
+    { label: "Contact", id: "contact", route: "/" },
 ];
 
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const [open, setOpen] = useState(false);
+    const navigate = useNavigate();
+    const location = useLocation();
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 24);
@@ -23,10 +27,41 @@ export default function Navbar() {
         return () => window.removeEventListener("scroll", onScroll);
     }, []);
 
-    const scrollTo = (id) => {
-        const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    const handleNav = (item) => {
         setOpen(false);
+        // Blog → just route
+        if (!item.id) {
+            navigate(item.route);
+            return;
+        }
+        // Section link: if already on home, scroll; otherwise route to home then scroll
+        if (location.pathname === "/") {
+            const el = document.getElementById(item.id);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+            navigate(`/#${item.id}`);
+            setTimeout(() => {
+                document
+                    .getElementById(item.id)
+                    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }, 120);
+        }
+    };
+
+    const handleBookCall = () => {
+        setOpen(false);
+        if (location.pathname === "/") {
+            document
+                .getElementById("contact")
+                ?.scrollIntoView({ behavior: "smooth" });
+        } else {
+            navigate("/#contact");
+            setTimeout(() => {
+                document
+                    .getElementById("contact")
+                    ?.scrollIntoView({ behavior: "smooth" });
+            }, 120);
+        }
     };
 
     return (
@@ -42,16 +77,16 @@ export default function Navbar() {
             data-testid="navbar-container"
         >
             <div className="max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between">
-                <button onClick={() => scrollTo("home")} aria-label="Home" data-testid="nav-logo-btn">
+                <Link to="/" aria-label="Home" data-testid="nav-logo-btn">
                     <Logo />
-                </button>
+                </Link>
 
                 <nav className="hidden lg:flex items-center gap-1">
                     {NAV.map((n) => (
                         <button
-                            key={n.id}
-                            onClick={() => scrollTo(n.id)}
-                            data-testid={`nav-${n.id}-link`}
+                            key={n.label}
+                            onClick={() => handleNav(n)}
+                            data-testid={`nav-${n.id || n.label.toLowerCase()}-link`}
                             className="px-4 py-2 text-sm text-white/70 hover:text-white transition-colors rounded-full hover:bg-white/5"
                         >
                             {n.label}
@@ -62,7 +97,7 @@ export default function Navbar() {
                 <div className="hidden lg:block">
                     <MagneticButton
                         testid="nav-book-call-btn"
-                        onClick={() => scrollTo("contact")}
+                        onClick={handleBookCall}
                         variant="primary"
                     >
                         Book Free Call →
@@ -89,8 +124,8 @@ export default function Navbar() {
                     >
                         {NAV.map((n) => (
                             <button
-                                key={n.id}
-                                onClick={() => scrollTo(n.id)}
+                                key={n.label}
+                                onClick={() => handleNav(n)}
                                 className="text-left px-4 py-3 text-sm text-white/80 hover:text-white hover:bg-white/5 rounded-xl"
                             >
                                 {n.label}
@@ -98,7 +133,7 @@ export default function Navbar() {
                         ))}
                         <MagneticButton
                             testid="nav-mobile-book-call"
-                            onClick={() => scrollTo("contact")}
+                            onClick={handleBookCall}
                             className="mt-2"
                         >
                             Book Free Call →

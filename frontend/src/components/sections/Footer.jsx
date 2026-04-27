@@ -32,6 +32,14 @@ export default function Footer() {
                         Sitemap
                     </div>
                     <ul className="space-y-2.5 text-sm">
+                        <li>
+                            <a
+                                href="/blog"
+                                className="text-white/60 hover:text-[#00D18F] transition-colors"
+                            >
+                                Blog
+                            </a>
+                        </li>
                         {["Services", "AI Demo", "Pricing", "Results", "Contact"].map((n) => (
                             <li key={n}>
                                 <button
