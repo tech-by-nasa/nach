@@ -20,10 +20,10 @@ export default function Founder() {
                         {/* Founder photo */}
                         <div className="absolute inset-0 bg-gradient-to-br from-[#14161A] via-[#0B0B0D] to-[#14161A]" />
                         <img
-                            src="https://customer-assets.emergentagent.com/job_luxury-automation-3/artifacts/8m8w59tx_695ca991-714c-452d-ba46-7c079fec2b6f.jpeg"
+                            src="https://customer-assets.emergentagent.com/job_luxury-automation-3/artifacts/5w7bsz8m_695ca991-714c-452d-ba46-7c079fec2b6f.jpeg"
                             alt="Naga Sarath Chandra, Founder of NACH Tech Solutions"
                             className="absolute inset-0 w-full h-full object-cover"
-                            style={{ objectPosition: "58% 35%", filter: "contrast(1.06) saturate(1.06)" }}
+                            style={{ objectPosition: "50% 45%", filter: "contrast(1.08) saturate(1.02)" }}
                             data-testid="founder-photo"
                         />
                         {/* Top fade for legibility with background */}
