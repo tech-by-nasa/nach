@@ -27,12 +27,14 @@ export default function MagneticButton({
         y.set(0);
     };
 
-    const styles =
-        variant === "primary"
-            ? "bg-[#00D18F] text-[#0B0B0D] hover:bg-[#00E89E] glow-emerald"
-            : variant === "ghost"
-              ? "bg-white/5 text-white border border-white/15 hover:bg-white/10 hover:border-white/25"
-              : "bg-transparent text-white border border-white/20 hover:border-[#00D18F]/60 hover:text-[#00D18F]";
+    const VARIANTS = {
+        primary: "bg-[#00D18F] text-[#0B0B0D] hover:bg-[#00E89E] glow-emerald",
+        ghost:
+            "bg-white/5 text-white border border-white/15 hover:bg-white/10 hover:border-white/25",
+        outline:
+            "bg-transparent text-white border border-white/20 hover:border-[#00D18F]/60 hover:text-[#00D18F]",
+    };
+    const styles = VARIANTS[variant] || VARIANTS.primary;
 
     return (
         <motion.button

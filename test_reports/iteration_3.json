@@ -1,0 +1,56 @@
+{
+  "summary": "Runtime Playwright UI verification on the live preview URL. 19 tests passed, 3 critical failures found. Blog cards navigate correctly (original user-reported bug confirmed FIXED). Pricing GBP values render correctly. AI orb chat with Claude works. Mobile & tablet responsive layouts correct. HOWEVER, two CRITICAL deploy-blockers found: (1) Cross-route navbar & footer scroll-to-section navigation from /blog -> / is BROKEN (URL hash updates but page stays at scrollY=0); (2) LeadForm CRASHES the React tree when API returns 422 (the error detail array is passed to toast.error and rendered as a React child).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "LeadForm.jsx (line 54)", "issue": "CRITICAL: When API returns 422 (e.g. invalid email TLD like .test), code does `toast.error(err?.response?.data?.detail)`. FastAPI returns `detail` as an array of {type, loc, msg, input, ctx} objects, NOT a string. React throws: `Objects are not valid as a React child (found: object with keys {type, loc, msg, input, ctx})` and the whole page crashes (white screen / unmount). Reproducer: fill form with email `bad@nach.test` and submit — page crashes. Fix: when detail is an array, map it to msg strings; else fall back to message string.", "selector": "[data-testid=\"lead-submit-btn\"]", "priority": "CRITICAL"},
+      {"component": "Footer.jsx goToSection (line 25-29) & Navbar.jsx handleNav (120ms timeout)", "issue": "CRITICAL: Cross-route navigation from /blog to /#section does NOT scroll to the target section. After clicking nav-services-link / nav-pricing-link / nav-contact-link / footer-link-pricing / footer-link-ai-demo / footer-link-results / footer-link-contact / footer-link-services from /blog, URL becomes `/` (or `/#section`) but window.scrollY stays at 0 (navbar) or at the previous footer position (~1178). The section target rect.top remains huge (e.g. 8536 for #pricing) meaning scrollIntoView never executed against a rendered element. Root cause: 120ms (Navbar) / 150ms (Footer) setTimeout fires before Home.jsx hydrates and mounts the target section, so document.getElementById(id) returns null. Fix: poll for the element (requestAnimationFrame loop or a 500-800ms retry, or use a hash listener in Home.jsx that scrolls when the hash matches a mounted section).", "selector": "[data-testid=\"footer-link-pricing\"], [data-testid=\"nav-services-link\"]", "priority": "CRITICAL"},
+      {"component": "Hero CTA & Pricing CTA (flaky)", "issue": "FLAKY: hero-cta-audit and pricing-cta-growth occasionally scroll past the contact section instead of stopping at it (scrollY observed >8000 while target top was 2750). hero-cta-demo, pricing-cta-starter, pricing-cta-empire worked. Likely framer-motion + smooth scroll race. Not a deploy blocker but worth investigating.", "selector": "[data-testid=\"hero-cta-audit\"], [data-testid=\"pricing-cta-growth\"]", "priority": "MEDIUM"},
+      {"component": "BlogPost.jsx related posts (line 234-258)", "issue": "Spec mismatch (informational): review request expected testid `blog-read-luxury-automation-3` in the related-posts section. Actual code uses bare <Link> wrappers without data-testid. The slug `luxury-automation-3` does not exist (it is the deployment subdomain). The actual `blog-read-{slug}` testid is on the Blog INDEX cards (works correctly). Consider adding `data-testid={`blog-related-link-${r.slug}`}` to the Link elements in related posts for testability.", "selector": "[data-testid=\"blog-related\"] a", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Lead form submit with invalid email TLD", "issue": "Backend correctly returns 422 with array detail, but frontend crashes rendering it. Real users would not see a friendly toast — they would see a white screen.", "affected_selectors": ["[data-testid=\"lead-submit-btn\"]", "[data-testid=\"lead-form-success\"]"]}
+    ],
+    "design_issues": []
+  },
+  "passed_tests": [
+    "Blog page loads, all 3 cards render (nomadkey-pro-foldable-keyboard-2026, ai-voice-agent-workflow-vapi-make-calendar, ai-design-workflow-prototype-to-refined)",
+    "Each blog card click navigates to /blog/{slug} and full article renders with title (CONFIRMED: original user bug FIXED)",
+    "blog-back-link navigates to /blog",
+    "Pricing: Starter shows £29.99 /mo",
+    "Pricing: Growth shows £89.99 setup + £49.99/mo with 'Most Picked' badge",
+    "Pricing: Empire shows Custom",
+    "hero-cta-demo scrolls to ai-demo",
+    "pricing-cta-starter & pricing-cta-empire scroll to contact",
+    "Lead form with valid email submits → lead-form-success appears, POST /api/leads returns 200",
+    "nav-blog-link navigates from / to /blog",
+    "Floating AI orb opens chat-popup, sends 'Hello', Claude Sonnet 4.5 reply arrives within 15s",
+    "Mobile 390px: blog cards stack single-col (342px), pricing stacks, nav-mobile-toggle visible, AI orb visible (after fade-in)",
+    "Tablet 768px: pricing 3-col same row, blog cards 2-col layout (3 cards, 2 rows)"
+  ],
+  "test_report_links": ["/app/test_reports/iteration_3.json"],
+  "action_items": [
+    "[CRITICAL - DEPLOY BLOCKER] Fix LeadForm.jsx line 54: handle FastAPI 422 array detail. Replace `err?.response?.data?.detail` with a function that extracts messages: `const d = err?.response?.data?.detail; const msg = Array.isArray(d) ? d.map(x=>x.msg).join(', ') : (typeof d === 'string' ? d : 'Something went wrong. Try again.');`",
+    "[CRITICAL - DEPLOY BLOCKER] Fix cross-route scroll-to-section in BOTH Navbar.jsx (handleNav 120ms timeout) and Footer.jsx (goToSection 150ms timeout). The home page hasn't mounted sections by then. Recommended fix: in Home.jsx, on mount and on `location` change, read `location.hash` and run a retry loop (or requestAnimationFrame) that scrolls when the section id is found. Then Navbar/Footer can simply `navigate('/#section')` without a timeout.",
+    "[MEDIUM] Investigate hero-cta-audit and pricing-cta-growth flaky over-scroll. Verify scrollIntoView block:'start' is honored.",
+    "[LOW] Add data-testid to BlogPost related-posts Link elements for testability (or update spec doc to remove the non-existent blog-read-luxury-automation-3 testid)."
+  ],
+  "critical_code_review_comments": [
+    "LeadForm.jsx must defensively coerce FastAPI error detail before rendering — pattern applies to all places using axios + toast across the app.",
+    "Cross-route hash navigation pattern (Navbar/Footer) using fixed setTimeout is brittle; use hash listener in destination route or a retry/observer pattern.",
+    "Backend correctly rejects reserved TLDs (.test, .invalid) via Pydantic EmailStr — keep, but ensure frontend handles the validation response gracefully.",
+    "Blog.jsx click handler with role=link/tabIndex/cursor-pointer is implemented well — original 'Read article' bug is verified fixed.",
+    "BlogPost.jsx related posts Link navigation works (clicking the card div navigates) but lacks data-testid for QA."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (not retested - per review request, skip)", "frontend": "13 critical flows passing / 16 (≈81%); 2 are CRITICAL deploy-blockers (cross-route nav + LeadForm crash)"},
+  "test_credentials": "N/A (no auth)",
+  "seed_data_creation": "Created 1 TEST_ prefixed lead in MongoDB via valid form submission (test_verify@gmail.com).",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Two critical bugs blocking deploy: (1) cross-route /blog -> /#section nav doesn't scroll (Navbar 120ms + Footer 150ms timeout fires before home sections mount); (2) LeadForm.jsx line 54 crashes React when API returns 422 by passing detail array object to toast. After main agent fixes, retest these specific flows: nav-services-link/nav-pricing-link/nav-contact-link from /blog, all 5 footer-link-* from /blog, and lead form submit with email `bad@nach.test` (must show toast, not crash). Other features verified working: blog card navigation, GBP pricing values, AI orb chat, mobile (390) and tablet (768) layouts.",
+  "rca of the issue": {
+    "cross_route_nav": "Navbar.handleNav navigates to / then setTimeout(120ms) → scrollIntoView. Footer.goToSection navigates to / then setTimeout(150ms) → scrollIntoView. On the live preview, Home.jsx + section components take longer than 150ms to mount (framer-motion lazy components, AtmosphericBG, etc.). At T+150ms, getElementById returns null, so scroll silently no-ops. URL hash is set but window.scrollY stays 0. Mitigation: in Home.jsx useEffect on location.hash change, poll for the element (3-5 retries x 200ms) and scrollIntoView when found, OR use IntersectionObserver/setInterval until ready, OR delegate hash handling entirely to react-router scroll restoration with a custom ScrollToHash component.",
+    "leadform_crash": "FastAPI returns 422 with `detail` as `List[Dict]` (Pydantic ValidationError). LeadForm.jsx does `toast.error(err?.response?.data?.detail || 'Something went wrong.')`. The truthy array short-circuits the fallback, react-hot-toast renders it, React tries to render an object → 'Objects are not valid as a React child'. Mitigation: extract `Array.isArray(detail) ? detail.map(d=>d.msg).join('; ') : (typeof detail==='string'?detail:fallback)`."
+  }
+}

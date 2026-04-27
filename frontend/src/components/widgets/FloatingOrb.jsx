@@ -191,14 +191,27 @@ export default function FloatingOrb() {
 
                         {/* Quick actions */}
                         <div className="px-4 pb-3 flex flex-wrap gap-2">
-                            {["Talk Now", "Get Quote", "See Demo"].map((q) => (
+                            {[
+                                {
+                                    label: "Talk Now",
+                                    msg: "I want to talk to you about my business.",
+                                },
+                                {
+                                    label: "Get Quote",
+                                    msg: "Can you send me a custom quote?",
+                                },
+                                {
+                                    label: "See Demo",
+                                    msg: "Show me a live demo of the AI agent.",
+                                },
+                            ].map((q) => (
                                 <button
-                                    key={q}
-                                    onClick={() => send(q === "Talk Now" ? "I want to talk to you about my business." : q === "Get Quote" ? "Can you send me a custom quote?" : "Show me a live demo of the AI agent.")}
-                                    data-testid={`chat-quick-${q.toLowerCase().replace(" ", "-")}`}
+                                    key={q.label}
+                                    onClick={() => send(q.msg)}
+                                    data-testid={`chat-quick-${q.label.toLowerCase().replace(" ", "-")}`}
                                     className="text-xs px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/80 hover:border-[#00D18F]/50 hover:text-[#00D18F] transition-colors"
                                 >
-                                    {q}
+                                    {q.label}
                                 </button>
                             ))}
                         </div>
