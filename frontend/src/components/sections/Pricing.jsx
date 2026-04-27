@@ -137,6 +137,26 @@ export default function Pricing() {
                         </motion.div>
                     ))}
                 </div>
+                <div
+                    className="mt-10 md:mt-12 flex flex-wrap justify-center gap-3 md:gap-4"
+                    data-testid="pricing-trust-row"
+                >
+                    {[
+                        "100% Founder-Led",
+                        "NDA-Ready",
+                        "14-Day Satisfaction Guarantee",
+                        "You Own Everything",
+                        "No Lock-in",
+                    ].map((t) => (
+                        <span
+                            key={t}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-xs md:text-sm text-white/80"
+                        >
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#00D18F]" />
+                            {t}
+                        </span>
+                    ))}
+                </div>
             </div>
         </section>
     );

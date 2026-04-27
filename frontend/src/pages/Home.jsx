@@ -1,13 +1,17 @@
 import React from "react";
 import Navbar from "@/components/sections/Navbar";
+import AnnouncementBar from "@/components/sections/AnnouncementBar";
 import Hero from "@/components/sections/Hero";
 import PainToPower from "@/components/sections/PainToPower";
 import Services from "@/components/sections/Services";
+import HowItWorks from "@/components/sections/HowItWorks";
 import AIDemo from "@/components/sections/AIDemo";
 import Results from "@/components/sections/Results";
+import TechStackMarquee from "@/components/sections/TechStackMarquee";
 import Industries from "@/components/sections/Industries";
 import Founder from "@/components/sections/Founder";
 import Pricing from "@/components/sections/Pricing";
+import FAQ from "@/components/sections/FAQ";
 import LeadForm from "@/components/sections/LeadForm";
 import FinalClose from "@/components/sections/FinalClose";
 import Footer from "@/components/sections/Footer";
@@ -24,15 +28,19 @@ export default function Home() {
             <AtmosphericBG />
             <div className="relative z-10">
                 <CursorTrail />
+                <AnnouncementBar />
                 <Navbar />
                 <Hero />
                 <PainToPower />
                 <Services />
+                <HowItWorks />
                 <AIDemo />
                 <Results />
+                <TechStackMarquee />
                 <Industries />
                 <Founder />
                 <Pricing />
+                <FAQ />
                 <LeadForm />
                 <FinalClose />
                 <Footer />
